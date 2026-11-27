@@ -457,7 +457,7 @@ else {
 
 
     .__spatModel.__ <- Workflow$.__enclos_env__$private$optionsRichness[['speciesSpatial']]
-
+    .__speciesEnvironment.__ <- ifelse(!is.null(Workflow$.__enclos_env__$private$optionsRichness$speciesEnvironment), Workflow$.__enclos_env__$private$optionsRichness$speciesEnvironment, 'stack')
     ##Fix this
      #Need to get the datasets back together
     spNames <- c(names(Workflow$.__enclos_env__$private$dataGBIF),
@@ -483,6 +483,7 @@ else {
                                        speciesIntercept = Workflow$.__enclos_env__$private$speciesIntercept,
                                        speciesName = Workflow$.__enclos_env__$private$speciesName,
                                        speciesSpatial = .__spatModel.__,
+                                       speciesEnvironment = .__speciesEnvironment.__ ,
                                        pointsSpatial = .__pointsSpatial.__, # Make this an argument
                                        spatialCovariates = spatCovs,
                                        Formulas = list(covariateFormula = Workflow$.__enclos_env__$private$covariateFormula,

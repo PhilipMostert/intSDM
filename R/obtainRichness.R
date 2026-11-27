@@ -59,13 +59,15 @@ obtainRichness = function(modelObject, predictionData,
 
       for (indexSp in 1:length(.__species.__)) {
 
+        if (!is.null(.__covs.__)) {
+
         if (paste0(.__species.__[indexSp], '_Fixed__Effects__Comps') %in% names(modelObject$summary.random)) .__covsSP.__ <- paste('+', paste0(.__species.__[indexSp], '_Fixed__Effects__Comps'))
-        else {
+        else
+          if (identical(modelObject$species$speciesEffects$Environmental, 'stack')) .__covsSP.__ <- paste('+', paste0(.__species.__[indexSp],'_',.__covs.__, collapse = '+'))
+          else
+            if (identical(modelObject$species$speciesEffects$Environmental, 'community')) .__covsSP.__ <-  paste('+', paste0(.__covs.__, '+',paste0(.__covs.__, 'Community'), collapse = '+'))
 
-          if (!is.null(.__covs.__)) .__covsSP.__ <- paste('+', paste0(.__species.__[indexSp],'_',.__covs.__, collapse = '+'))
-          else .__covsSP.__ <- NULL
-
-        }
+            } else .__covsSP.__ <- NULL
 
         #Get from model object
         if (!is.null(modelObject$species$speciesEffects$Intercepts)) {
@@ -95,7 +97,7 @@ obtainRichness = function(modelObject, predictionData,
 
         message('Creating richness maps:', '\n\n')
 
-        covariates <- modelObject$RichnessModel$spatCovs$name
+        covariates <- modelObject$spatCovs$name
         if (!is.null(modelObject$spatCovs$biasFormula)) covariates <- covariates[!covariates %in% labels(terms(modelObject$spatCovs$biasFormula))]
 
         richPredicts <- PointedSDMs:::predict.modSpecies(modelObject, predictionData, covariates = covariates,
