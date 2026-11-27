@@ -109,8 +109,8 @@ obtainGBIF <- function(query,
 
   if (notPres && notAbs) stop ('Species provided not available in specified area.')
 
-  speciesOCC[speciesOCC$occurrenceStatus == 'PRESENT', 'occurrenceStatus'] <- 1
-  speciesOCC[speciesOCC$occurrenceStatus == 'ABSENT', 'occurrenceStatus'] <- 0
+  speciesOCC[speciesOCC$occurrenceStatus == 'PRESENT' | speciesOCC$occurrenceStatus == 'DETECTED', 'occurrenceStatus'] <- 1
+  speciesOCC[speciesOCC$occurrenceStatus == 'ABSENT' | speciesOCC$occurrenceStatus == 'NOT_DETECTED', 'occurrenceStatus'] <- 0
   speciesOCC$occurrenceStatus <- as.numeric(speciesOCC$occurrenceStatus)
 
 
